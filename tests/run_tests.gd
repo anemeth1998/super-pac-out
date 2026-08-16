@@ -40,6 +40,14 @@ func _fresh_sim() -> MatchSim:
 	return sim
 
 
+func _require_sim(sim: MatchSim) -> String:
+	if sim.p1_def == null or sim.p2_def == null:
+		return "character defs failed to load"
+	if sim.stage == null:
+		return "stage is null — duplicate class_name StageDef?"
+	return ""
+
+
 func _tick(sim: MatchSim, p1: InputFrame, p2: InputFrame, n: int = 1) -> void:
 	for _i in range(n):
 		sim.tick(p1, p2)
@@ -48,6 +56,9 @@ func _tick(sim: MatchSim, p1: InputFrame, p2: InputFrame, n: int = 1) -> void:
 func test_determinism() -> Variant:
 	var a := _fresh_sim()
 	var b := _fresh_sim()
+	var setup_err := _require_sim(a)
+	if setup_err != "":
+		return setup_err
 	var walk := InputFrame.from_dict({"right": true})
 	var idle := InputFrame.blank()
 	_tick(a, walk, idle, 40)
@@ -66,6 +77,9 @@ func test_determinism() -> Variant:
 
 func test_5lp_connects() -> Variant:
 	var sim := _fresh_sim()
+	var setup_err := _require_sim(sim)
+	if setup_err != "":
+		return setup_err
 	sim.state.p1.x = Constants.px_to_sub(1000)
 	sim.state.p2.x = Constants.px_to_sub(1080)
 	sim.state.p1.facing = 1
@@ -90,6 +104,9 @@ func test_5lp_connects() -> Variant:
 
 func test_whiff() -> Variant:
 	var sim := _fresh_sim()
+	var setup_err := _require_sim(sim)
+	if setup_err != "":
+		return setup_err
 	sim.state.p1.x = Constants.px_to_sub(1000)
 	sim.state.p2.x = Constants.px_to_sub(1400)
 	var punch := InputFrame.from_dict({"lp": true})
@@ -105,6 +122,9 @@ func test_whiff() -> Variant:
 
 func test_jump_land() -> Variant:
 	var sim := _fresh_sim()
+	var setup_err := _require_sim(sim)
+	if setup_err != "":
+		return setup_err
 	var jump := InputFrame.from_dict({"up": true})
 	var idle := InputFrame.blank()
 	_tick(sim, jump, idle, 1)
@@ -122,6 +142,9 @@ func test_jump_land() -> Variant:
 
 func test_dummy_crouch() -> Variant:
 	var sim := _fresh_sim()
+	var setup_err := _require_sim(sim)
+	if setup_err != "":
+		return setup_err
 	var dummy := DummyController.new()
 	dummy.crouch = true
 	var idle := InputFrame.blank()

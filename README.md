@@ -10,9 +10,10 @@ School and Night Brawl stay first. This is a nights-and-weekends project. Cursor
 
 1. Install [Godot 4.3](https://godotengine.org/download/archive/4.3-stable/). Godot 4.6.x can open this project if `config/features` stays on `4.3`.
 2. Open `project.godot` and press Play. There is no menu — you boot into training.
-3. Headless tests:
+3. Headless tests (must run from this project folder, not `~`):
 
 ```bash
+cd ~/.cursor/Super-PAC-Out
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 

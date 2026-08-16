@@ -12,6 +12,9 @@ var infinite_hp: bool = true
 
 
 func setup(p1: CharacterDef, p2: CharacterDef, stage_def: StageDef) -> void:
+	if p1 == null or p2 == null or stage_def == null:
+		push_error("MatchSim.setup needs CharacterDef x2 and StageDef; got null (duplicate class_name scripts?)")
+		return
 	p1_def = p1
 	p2_def = p2
 	stage = stage_def
@@ -64,6 +67,8 @@ func _push() -> void:
 
 
 func _clamp_walls() -> void:
+	if stage == null:
+		return
 	var left := stage.left_wall_sub()
 	var right := stage.right_wall_sub()
 	state.p1.x = clampi(state.p1.x, left, right)
