@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StageDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/stage_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "blank"
+display_name = "Blank Stage"
+width = 2400
+ground_y = 0
+wall_inset = 40
+spawn_left = 700
+spawn_right = 1700
